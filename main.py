@@ -10,12 +10,12 @@ import os
 
 LINE = (
     "Diagnosis: chronic doomscrolling with acute notification dependency. "
-    "Prescription: log off, touch grass, and stop treating your browser "
-    "history as a diary."
+    "Prescription: one hour offline daily, or your phone will start "
+    "booking sessions with me."
 )
 
 
-def check_line(line: str) -> str:
+def validate_line(line: str) -> str:
     """Validate the entry line: a single line of 1-200 characters."""
     text = line.strip()
     if not 1 <= len(text) <= 200:
@@ -26,7 +26,7 @@ def check_line(line: str) -> str:
 
 
 def main() -> None:
-    entry = check_line(LINE)
+    entry = validate_line(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(entry + "\n")
